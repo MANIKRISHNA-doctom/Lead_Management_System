@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "http://localhost:5000/lead",
+  baseURL: "https://lead-management-system-u2o9.onrender.com/lead",
   withCredentials: true,
   headers: {
     "Content-Type": "application/json",
