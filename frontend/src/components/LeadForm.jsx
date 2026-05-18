@@ -45,6 +45,7 @@ function LeadForm({ addLead }) {
         placeholder="Enter Phone"
         value={formData.phone}
         onChange={handleChange}
+        pattern="[0-9]{10}"
         required
       />
 

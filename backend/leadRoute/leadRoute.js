@@ -12,8 +12,12 @@ leadrouter.post('/',async (req,res)=>{
              return res.status(400).send({ message: "Required fields missing"});
         }
 
-        if(String(phone).length !== 10) {
-            return res.status(400).send({ message: "Enter 10 digit mobile number"});
+        const cleanedPhone = phone.toString().trim();
+
+        if (!/^\d{10}$/.test(cleanedPhone)) {
+            return res.status(400).json({
+                message: "Phone number must be exactly 10 digits"
+            });
         }
         
         const allowedSource = [
