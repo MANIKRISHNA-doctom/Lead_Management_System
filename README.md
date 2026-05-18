@@ -1,6 +1,6 @@
 # 🎯 Lead Management System
 
-A full-stack web application to capture, track, and manage sales leads efficiently. Built with a modern JavaScript stack — React on the frontend and Node.js/Express on the backend — with data persisted in MongoDB.
+A full-stack web application to capture, track, and manage sales leads efficiently. Built with a modern JavaScript stack — React on the frontend and Node.js/Express on the backend — with data persisted in postgresql.
 
 ---
 
@@ -45,7 +45,7 @@ Lead_Management_System/
 ### Backend
 - **Node.js** — Runtime
 - **Express.js** — Web framework
-- **MongoDB** — Database
+- **Postgresql** — Database
 - **Render** — Hosting
 
 ---
@@ -56,7 +56,7 @@ Lead_Management_System/
 
 - Node.js (v18+)
 - npm or yarn
-- MongoDB (local or Atlas)
+- postgreSQL
 
 ---
 
@@ -80,7 +80,7 @@ Create a `.env` file in the `backend/` directory:
 
 ```env
 PORT=5000
-MONGO_URI=your_mongodb_connection_string
+DATABASE_URI=your_postgresql_connection_string
 ```
 
 Start the backend server:
@@ -123,10 +123,10 @@ The app will be running at `http://localhost:3000`.
 | Method | Endpoint        | Description          |
 |--------|-----------------|----------------------|
 | GET    | `/`             | Health check         |
-| GET    | `/api/leads`    | Get all leads        |
-| POST   | `/api/leads`    | Create a new lead    |
-| PUT    | `/api/leads/:id`| Update a lead        |
-| DELETE | `/api/leads/:id`| Delete a lead        |
+| GET    | `/lead`    | Get all leads        |
+| POST   | `/lead`    | Create a new lead    |
+| PATCH    | `/lead/update_status`| Update lead status        |
+| DELETE | `/lead/:id`| Delete a lead        |
 
 ---
 
@@ -145,7 +145,7 @@ The app will be running at `http://localhost:3000`.
 1. Import the repository on [Render](https://render.com).
 2. Set the root directory to `backend/`.
 3. Set the build command to `npm install` and start command to `npm start`.
-4. Add environment variables: `PORT`, `MONGO_URI`.
+4. Add environment variables: `PORT`, `DATABASE_URI`.
 5. Deploy.
 
 ---
