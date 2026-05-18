@@ -1,0 +1,45 @@
+
+.lead-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.lead-list h2 {
+  margin-bottom: 5px;
+  color: #222;
+}
+
+.lead-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.lead-card {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.lead-card h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: #222;
+}
+
+.lead-card p {
+  margin: 10px 0;
+  font-size: 15px;
+}
+
+.lead-card select {
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background: #fafafa;
+  font-size: 15px;
+}

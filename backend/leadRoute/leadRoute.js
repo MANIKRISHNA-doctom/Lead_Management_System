@@ -12,6 +12,9 @@ leadrouter.post('/',async (req,res)=>{
              return res.status(400).send({ message: "Required fields missing"});
         }
 
+        if(String(phone).length !== 10) {
+            return res.status(400).send({ message: "Enter 10 digit mobile number"});
+        }
         
         const allowedSource = [
             "Call",
@@ -94,7 +97,7 @@ leadrouter.get('/',async (req,res)=>{
     }
 })
 
-leadrouter.patch('/status',async (req,res)=>{
+leadrouter.patch('/update_status',async (req,res)=>{
     try {
         if(!req.body){
         return res.status(400).json({ message: "Request body is missing" });
@@ -184,17 +187,66 @@ leadrouter.delete('/delete/:id',async (req,res)=>{
             return res.status(404).json({
                 message: "Lead not found"
         });
+        }
         res.status(200).json({
             message: "Lead deleted successfully",
             deletedLead: result.rows[0]
             });
-        }
     } catch (error) {
         res.status(500).json({
             message: error.message
         });
     }
 })
+
+//Route for dashboard
+leadrouter.get("/dashboard", async (req, res) => {
+    try {
+
+        const totalQuery = `
+            SELECT COUNT(*) AS total FROM leads;
+        `;
+
+        const interestedQuery = `
+            SELECT COUNT(*) AS interested
+            FROM leads
+            WHERE status = 'Interested';
+        `;
+
+        const notInterestedQuery = `
+            SELECT COUNT(*) AS not_interested
+            FROM leads
+            WHERE status = 'Not Interested';
+        `;
+
+        const convertedQuery = `
+            SELECT COUNT(*) AS converted
+            FROM leads
+            WHERE status = 'Converted';
+        `;
+
+        const totalResult = await pool.query(totalQuery);
+
+        const interestedResult = await pool.query(interestedQuery);
+
+        const notInterestedResult = await pool.query(notInterestedQuery);
+
+        const convertedResult = await pool.query(convertedQuery);
+
+        res.status(200).json({
+            totalLeads: totalResult.rows[0].total,
+            interested: interestedResult.rows[0].interested,
+            notInterested:
+                notInterestedResult.rows[0].not_interested,
+            converted: convertedResult.rows[0].converted,
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: error.message
+        });
+    }
+});
 export default leadrouter;
 
 
