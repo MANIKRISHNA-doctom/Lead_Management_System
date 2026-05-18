@@ -126,7 +126,7 @@ The app will be running at `http://localhost:3000`.
 | GET    | `/lead`    | Get all leads        |
 | POST   | `/lead`    | Create a new lead    |
 | PATCH    | `/lead/update_status`| Update lead status        |
-| DELETE | `/lead/:id`| Delete a lead        |
+| DELETE | `/lead/delete/:id`| Delete a lead        |
 
 ---
 
